@@ -104,8 +104,31 @@ namespace YAPR_LIB.Patches
               $$"""
                 Item_ID = {{idx}}
                 sprite_index = {{sprite}}
-                event_inherited()
 
+                if (global.Save_Data[global.GAME_WORLD, global.GAME_SAVE] > -1)
+                {
+                    var save_items_list = ds_map_find_value(global.Save_Data[global.GAME_WORLD, global.GAME_SAVE], "ITEMS")
+                    if (save_items_list != undefined)
+                    {
+                        var item_data = ds_list_find_value(save_items_list, {{idx}})
+                        if (item_data != undefined && Collect == 0)
+                        {
+                            if (room == rm_Zebeth)
+                            {
+                                if (id >= 100018 && id < 100083)
+                                    Hidden = 0;
+                                else if (id >= 100083 && id <= 100084)
+                                    Hidden = instance_exists(obj_Boss_Kraid);
+                                else if (id >= 100085 && id <= 100086)
+                                    Hidden = instance_exists(obj_Boss_Ridley);
+
+                                Active = (ds_map_find_value(item_data, "collected") == 1 || Hidden == 1) ? 0 : 1;
+                            }
+                        }
+                    }
+                }
+
+                event_inherited();
                 """,
                 gmData
             );
