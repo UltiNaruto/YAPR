@@ -104,15 +104,15 @@ namespace YAPR_LIB.Patches
             World_Load_code.ReplaceGML(World_Load, gmData);
 
             // Post-hook load save to load our own stuff
-            CodeUtils.CreateFunction(gmData, "scr_Load_Rando_Save", """
-                                                                    var save_map = argument0;
-                                                                    if (ds_exists(save_map, 1) == 0)
-                                                                        return;
-                                                                    var game = ds_map_find_value(save_map, "GAME DATA")
-                                                                    obj_Samus.Upgrade[30] = ds_map_find_value(game, "Tourian Keys")
-                                                                    scr_Load_Save_Data(save_map)
+            CodeUtils.CreateFunction(gmData, "gml_Script_scr_Load_Rando_Save", """
+                                                                               var save_map = argument0;
+                                                                               if (ds_exists(save_map, 1) == 0)
+                                                                                   return;
+                                                                               var game = ds_map_find_value(save_map, "GAME DATA")
+                                                                               obj_Samus.Upgrade[30] = ds_map_find_value(game, "Tourian Keys")
+                                                                               scr_Load_Save_Data(save_map)
 
-                                                                    """);
+                                                                               """);
         }
     }
 }

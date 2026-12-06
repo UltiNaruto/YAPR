@@ -16,7 +16,7 @@ namespace YAPR_LIB.Patches
 
             CodeUtils.CreateFunction(
                 gmData,
-                "scr_calculate_credits_length",
+                "gml_Script_scr_calculate_credits_length",
                 """
                 var credits = argument0;
                 var len = 50

@@ -103,60 +103,95 @@ namespace YAPR_LIB.Utils
 
         public static void CreateFunction(UndertaleData gmData, string name, string code)
         {
-            var func_code_str = new UndertaleString($"gml_Script_{name}");
-            gmData.Strings.Add(func_code_str);
+            const string scriptPrefix = "gml_Script_";
+            const string objectPrefix = "gml_Object_";
+            var funcScript = default(UndertaleScript);
+            var funcFunc = default(UndertaleFunction);
 
-            var func_code = new UndertaleCode();
-            func_code.Name = func_code_str;
-            func_code.AppendGML(code, gmData);
+            bool isEvent = name.StartsWith(objectPrefix);
 
-            var code_locals = new UndertaleCodeLocals()
+            if (gmData.Code.ByName(name) is not null)
+                throw new Exception($"Function already exists: {name}");
+
+            var funcCode = new UndertaleCode();
+            funcCode.Name = gmData.Strings.MakeString(name);
+
+            if (!isEvent)
             {
-                Name = func_code_str
+                var shortName = name.Replace(scriptPrefix, "");
+
+                if (gmData.Scripts.ByName(shortName) is null)
+                {
+                    funcScript = new UndertaleScript();
+                    funcScript.Name = gmData.Strings.MakeString(shortName);
+                    funcScript.Code = funcCode;
+                    gmData.Scripts.Add(funcScript);
+                }
+
+                if (gmData.Functions.ByName(shortName) is null)
+                {
+                    funcFunc = new UndertaleFunction();
+                    funcFunc.Name = gmData.Strings.MakeString(shortName);
+                    funcFunc.NameStringID = gmData.Strings.IndexOf(funcFunc.Name);
+                    gmData.Functions.Add(funcFunc);
+                }
+            }
+
+            try {
+                funcCode.ReplaceGML(code, gmData);
+            } catch {
+                if (funcScript is not null && funcScript.Code == funcCode) gmData.Scripts.Remove(funcScript);
+                if (funcFunc is not null) gmData.Functions.Remove(funcFunc);
+                throw;
+            }
+
+            var codeLocals = new UndertaleCodeLocals()
+            {
+                Name = funcCode.Name
             };
 
-            func_code.FindReferencedVars().ToList().ForEach(var =>
+            var vars = funcCode.FindReferencedVars().ToList();
+
+            var argRegex = new Regex("^argument([0-9]+)$");
+            int maxArg = -1;
+
+            vars.ForEach(v =>
             {
-                var isArgument = Regex.Match(var.Name.Content, "^argument[0-9]+$").Success;
-                if (!gmData.Variables.Any(v => v.Name.Content == var.Name.Content) && !isArgument)
-                    gmData.Variables.Add(var);
-                if (!gmData.Strings.Any(str => str.Content == var.Name.Content))
-                    gmData.Strings.Add(var.Name);
-                if (var.InstanceType == UndertaleInstruction.InstanceType.Local)
-                {
-                    code_locals.Locals.Add(new UndertaleCodeLocals.LocalVar()
-                    {
-                        Index = (uint)var.VarID,
-                        Name = var.Name
-                    });
-                }
+                var m = argRegex.Match(v.Name.Content);
+                var isArgument = m.Success;
+
                 if (isArgument)
+                    maxArg = Math.Max(maxArg, int.Parse(m.Groups[1].Value));
+
+                if (!isArgument && !gmData.Variables.Any(v2 => v2.Name.Content == v.Name.Content))
+                    gmData.Variables.Add(v);
+                if (!gmData.Strings.Any(str => str.Content == v.Name.Content))
+                    gmData.Strings.Add(v.Name);
+
+                if (!isArgument && v.InstanceType == UndertaleInstruction.InstanceType.Local)
                 {
-                    code_locals.Locals.Add(new UndertaleCodeLocals.LocalVar()
+                    codeLocals.Locals.Add(new UndertaleCodeLocals.LocalVar()
                     {
-                        Index = 0,
-                        Name = gmData.Strings.First(str => str.Content == "arguments")
+                        Index = (uint)v.VarID,
+                        Name = v.Name
                     });
                 }
             });
 
-            gmData.CodeLocals.Add(code_locals);
-            func_code.ArgumentsCount = (ushort)func_code.FindReferencedVars().DistinctBy(var => var.Name.Content).Count(var => Regex.Match(var.Name.Content, "^argument[0-9]+$").Success);
-            func_code.LocalsCount = (uint)(code_locals.Locals.Count - 1);
-            func_code.UpdateAddresses();
-            gmData.Code.Add(func_code);
+            if (maxArg >= 0)
+            {
+                codeLocals.Locals.Add(new UndertaleCodeLocals.LocalVar()
+                {
+                    Index = 0,
+                    Name = gmData.Strings.MakeString("arguments")
+                });
+            }
 
-            var func_script_str = new UndertaleString(name);
-            gmData.Strings.Add(func_script_str);
-
-            var func_script = new UndertaleScript();
-            func_script.Name = func_script_str;
-            func_script.Code = func_code;
-            gmData.Scripts.Add(func_script);
-
-            var func_func = new UndertaleFunction();
-            func_func.Name = func_script_str;
-            func_func.NameStringID = gmData.Strings.IndexOf(func_script_str);
+            gmData.CodeLocals.Add(codeLocals);
+            funcCode.ArgumentsCount = (ushort)(maxArg + 1);
+            funcCode.LocalsCount = (uint)Math.Max(codeLocals.Locals.Count - 1, 0);
+            funcCode.UpdateAddresses();
+            gmData.Code.Add(funcCode);
         }
     }
 }

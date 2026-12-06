@@ -28,7 +28,7 @@ namespace YAPR_LIB.Patches.QoL
                                        }
                                        """;
 
-            CodeUtils.CreateFunction(gmData, "obj_Samus_Pre_Step_0", obj_Samus_Pre_Step_0);
+            CodeUtils.CreateFunction(gmData, "gml_Object_obj_Samus_Pre_Step_0", obj_Samus_Pre_Step_0);
 
             gmData.GameObjects.ByName("obj_Samus").Events[(int)EventType.Step].Add(new UndertaleGameObject.Event()
             {
@@ -37,7 +37,7 @@ namespace YAPR_LIB.Patches.QoL
                 {
                     new UndertaleGameObject.EventAction()
                     {
-                        CodeId = gmData.Code.ByName("gml_Script_obj_Samus_Pre_Step_0")
+                        CodeId = gmData.Code.ByName("gml_Object_obj_Samus_Pre_Step_0")
                     }
                 }
             });
