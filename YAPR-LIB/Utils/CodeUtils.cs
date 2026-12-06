@@ -32,6 +32,7 @@ namespace YAPR_LIB.Utils
             var title_screen_other_4_code = gmData.Code.ByName("gml_Object_obj_Title_Screen_Other_4");
             var title_screen_other_4 = Decompiler.Decompile(title_screen_other_4_code, decompileContext);
             var default_value = string.Empty;
+            var to_add = string.Empty;
 
             AddVariables(gmData, variablesToAdd.Keys.ToArray());
 
@@ -39,26 +40,60 @@ namespace YAPR_LIB.Utils
             {
                 if (variablesToAdd[variableString] is bool)
                     title_screen_other_4 = title_screen_other_4.Replace(
-                        "    global.MOBILE = 0",
+                        """
+                            int_Enums()
+                        """,
                       $$"""
                             global.{{variableString}} = {{((bool)variablesToAdd[variableString] ? 1 : 0)}}
-                            global.MOBILE = 0
+                            int_Enums()
                         """
                     );
                 else if (variablesToAdd[variableString] is string)
                     title_screen_other_4 = title_screen_other_4.Replace(
-                        "    global.MOBILE = 0",
+                        """
+                            int_Enums()
+                        """,
                       $$"""
                             global.{{variableString}} = "{{variablesToAdd[variableString]}}"
-                            global.MOBILE = 0
+                            int_Enums()
                         """
                     );
+                else if (variablesToAdd[variableString].GetType().IsGenericType && variablesToAdd[variableString].GetType().GetGenericTypeDefinition() == typeof(List<>))
+                {
+                    to_add = $"    global.{variableString} = ds_list_create()";
+                    foreach (var item in (List<Object>)variablesToAdd[variableString])
+                        to_add += $"\n    ds_list_add(global.{variableString}, {(item is string ? $"\"{item}\"" : item.ToString())})";
+                    to_add += "\n    int_Enums()";
+
+                    title_screen_other_4 = title_screen_other_4.Replace(
+                        """
+                            int_Enums()
+                        """,
+                        to_add
+                    );
+                }
+                else if (variablesToAdd[variableString].GetType().IsGenericType && variablesToAdd[variableString].GetType().GetGenericTypeDefinition() == typeof(Dictionary<,>))
+                {
+                    to_add = $"    global.{variableString} = ds_map_create()";
+                    foreach (var item in (Dictionary<String, Object>)variablesToAdd[variableString])
+                        to_add += $"\n    ds_map_add(global.{variableString}, {(item.Key is string ? $"\"{item.Key}\"" : item.Key.ToString())}, {(item.Value is string ? $"\"{item.Value}\"" : item.Value.ToString())})";
+                    to_add += "\n    int_Enums()";
+
+                    title_screen_other_4 = title_screen_other_4.Replace(
+                        """
+                            int_Enums()
+                        """,
+                        to_add
+                    );
+                }
                 else
                     title_screen_other_4 = title_screen_other_4.Replace(
-                        "    global.MOBILE = 0",
+                        """
+                            int_Enums()
+                        """,
                       $$"""
                             global.{{variableString}} = {{variablesToAdd[variableString]}}
-                            global.MOBILE = 0
+                            int_Enums()
                         """
                     );
             }
