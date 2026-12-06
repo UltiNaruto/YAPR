@@ -19,56 +19,12 @@ namespace YAPR_LIB.Patches.Fixes
 
                 """,
                 """
-                            with(par_Item)
-                            {
-                                if (id == 100085)
-                                {
-                                    Active = 1
-                                }
-                                if (id == 100086)
-                                {
-                                   Active = 1
-                                }
-                           }
                            return;
 
                 """
             );
 
             scr_Boss_Remove_code.ReplaceGML(scr_Boss_Remove, gmData);
-
-            // Reactivate items if save was reloaded
-            var scr_Handle_Door_Transition_code = gmData.Code.ByName("gml_Script_scr_Handle_Door_Transition");
-            var scr_Handle_Door_Transition = Decompiler.Decompile(scr_Handle_Door_Transition_code, decompileContext);
-            scr_Handle_Door_Transition = scr_Handle_Door_Transition.Replace(
-                """
-                        Room_Transition_Timer -= 1
-                        if (Room_Transition_Timer <= 0)
-                        {
-
-                """,
-                """
-                        Room_Transition_Timer -= 1
-                        if (Room_Transition_Timer <= 0)
-                        {
-                            if (obj_MAIN.Screen_X == 16 && obj_MAIN.Screen_Y == 28 && !instance_exists(obj_Boss_Ridley))
-                            {
-                                with(par_Item)
-                                {
-                                    if (global.SAVE_BACKUP > -1)
-                                    {
-                                        if (id == 100085 && ds_map_find_value(ds_list_find_value(ds_map_find_value(global.SAVE_BACKUP, "ITEMS"), 40), "collected") == 0)
-                                            Active = 1
-                                        if (id == 100086 && ds_map_find_value(ds_list_find_value(ds_map_find_value(global.SAVE_BACKUP, "ITEMS"), 41), "collected") == 0)
-                                            Active = 1
-                                    }
-                                }
-                            }
-
-                """
-            );
-
-            scr_Handle_Door_Transition_code.ReplaceGML(scr_Handle_Door_Transition, gmData);
 
             AddTourianKeyToRoom(gmData);
             AddBigMissileTankToRoom(gmData);
@@ -123,8 +79,26 @@ namespace YAPR_LIB.Patches.Fixes
             obj_Item_Ridley_Key_Step_0_code.ReplaceGML(
                 """
                 Item_ID = 40
-                event_inherited()
-                
+
+                if (global.Save_Data[global.GAME_WORLD, global.GAME_SAVE] > -1)
+                {
+                    var save_items_list = ds_map_find_value(global.Save_Data[global.GAME_WORLD, global.GAME_SAVE], "ITEMS");
+
+                    if (save_items_list != undefined)
+                    {
+                        var item_data = ds_list_find_value(save_items_list, Item_ID);
+
+                        if (item_data != undefined && Collect == 0)
+                        {
+                            if (room == rm_Zebeth)
+                            {
+                                Hidden = instance_exists(obj_Boss_Ridley);
+                                Active = (ds_map_find_value(item_data, "collected") == 1 || Hidden == 1) ? 0 : 1;
+                            }
+                        }
+                    }
+                }
+                event_inherited();
                 """,
                 gmData
             );
@@ -221,8 +195,26 @@ namespace YAPR_LIB.Patches.Fixes
             obj_Item_Big_Missile_Step_0_code.ReplaceGML(
                 """
                 Item_ID = 41
-                event_inherited()
-                
+
+                if (global.Save_Data[global.GAME_WORLD, global.GAME_SAVE] > -1)
+                {
+                    var save_items_list = ds_map_find_value(global.Save_Data[global.GAME_WORLD, global.GAME_SAVE], "ITEMS");
+
+                    if (save_items_list != undefined)
+                    {
+                        var item_data = ds_list_find_value(save_items_list, Item_ID);
+
+                        if (item_data != undefined && Collect == 0)
+                        {
+                            if (room == rm_Zebeth)
+                            {
+                                Hidden = instance_exists(obj_Boss_Ridley);
+                                Active = (ds_map_find_value(item_data, "collected") == 1 || Hidden == 1) ? 0 : 1;
+                            }
+                        }
+                    }
+                }
+                event_inherited();
                 """,
                 gmData
             );

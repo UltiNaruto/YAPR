@@ -15,60 +15,16 @@ namespace YAPR_LIB.Patches.Fixes
             var scr_Boss_Remove = Decompiler.Decompile(scr_Boss_Remove_code, decompileContext);
             scr_Boss_Remove = scr_Boss_Remove.Replace(
                 """
-                            var missile = 75
+                           var missile = 75
 
                 """,
                 """
-                            with(par_Item)
-                            {
-                                if (id == 100083)
-                                {
-                                    Active = 1
-                                }
-                                if (id == 100084)
-                                {
-                                   Active = 1
-                                }
-                           }
                            return;
 
-              """
+                """
             );
 
             scr_Boss_Remove_code.ReplaceGML(scr_Boss_Remove, gmData);
-
-            // Reactivate items if save was reloaded
-            var scr_Handle_Door_Transition_code = gmData.Code.ByName("gml_Script_scr_Handle_Door_Transition");
-            var scr_Handle_Door_Transition = Decompiler.Decompile(scr_Handle_Door_Transition_code, decompileContext);
-            scr_Handle_Door_Transition = scr_Handle_Door_Transition.Replace(
-                """
-                        Room_Transition_Timer -= 1
-                        if (Room_Transition_Timer <= 0)
-                        {
-
-                """,
-                """
-                        Room_Transition_Timer -= 1
-                        if (Room_Transition_Timer <= 0)
-                        {
-                            if (obj_MAIN.Screen_X == 7 && obj_MAIN.Screen_Y == 28 && !instance_exists(obj_Boss_Kraid))
-                            {
-                                with(par_Item)
-                                {
-                                    if (global.SAVE_BACKUP > -1)
-                                    {
-                                        if (id == 100083 && ds_map_find_value(ds_list_find_value(ds_map_find_value(global.SAVE_BACKUP, "ITEMS"), 38), "collected") == 0)
-                                            Active = 1
-                                        if (id == 100084 && ds_map_find_value(ds_list_find_value(ds_map_find_value(global.SAVE_BACKUP, "ITEMS"), 39), "collected") == 0)
-                                            Active = 1
-                                    }
-                                }
-                            }
-
-                """
-            );
-
-            scr_Handle_Door_Transition_code.ReplaceGML(scr_Handle_Door_Transition, gmData);
 
             AddTourianKeyToRoom(gmData);
             AddBigMissileTankToRoom(gmData);
@@ -123,8 +79,26 @@ namespace YAPR_LIB.Patches.Fixes
             obj_Item_Kraid_Key_Step_0_code.ReplaceGML(
                 """
                 Item_ID = 38
-                event_inherited()
-                
+
+                if (global.Save_Data[global.GAME_WORLD, global.GAME_SAVE] > -1)
+                {
+                    var save_items_list = ds_map_find_value(global.Save_Data[global.GAME_WORLD, global.GAME_SAVE], "ITEMS");
+
+                    if (save_items_list != undefined)
+                    {
+                        var item_data = ds_list_find_value(save_items_list, Item_ID);
+
+                        if (item_data != undefined && Collect == 0)
+                        {
+                            if (room == rm_Zebeth)
+                            {
+                                Hidden = instance_exists(obj_Boss_Kraid);
+                                Active = (ds_map_find_value(item_data, "collected") == 1 || Hidden == 1) ? 0 : 1;
+                            }
+                        }
+                    }
+                }
+                event_inherited();
                 """,
                 gmData
             );
@@ -221,8 +195,26 @@ namespace YAPR_LIB.Patches.Fixes
             obj_Item_Big_Missile_Step_0_code.ReplaceGML(
                 """
                 Item_ID = 39
-                event_inherited()
-                
+
+                if (global.Save_Data[global.GAME_WORLD, global.GAME_SAVE] > -1)
+                {
+                    var save_items_list = ds_map_find_value(global.Save_Data[global.GAME_WORLD, global.GAME_SAVE], "ITEMS");
+
+                    if (save_items_list != undefined)
+                    {
+                        var item_data = ds_list_find_value(save_items_list, Item_ID);
+
+                        if (item_data != undefined && Collect == 0)
+                        {
+                            if (room == rm_Zebeth)
+                            {
+                                Hidden = instance_exists(obj_Boss_Kraid);
+                                Active = (ds_map_find_value(item_data, "collected") == 1 || Hidden == 1) ? 0 : 1;
+                            }
+                        }
+                    }
+                }
+                event_inherited();
                 """,
                 gmData
             );
