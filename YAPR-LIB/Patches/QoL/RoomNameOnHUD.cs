@@ -282,16 +282,20 @@ namespace YAPR_LIB.Patches.QoL
             var ts_setup_menu = Decompiler.Decompile(ts_setup_menu_code, decompileContext);
 
             ts_setup_menu = ts_setup_menu.Replace(
-                "scr_TS_Build_Option(10, (xx - 80), (yy + (sep * 8.5)), 70, 14, \"ALT ESCAPE THEME\", \"OFF-ON-\", 9, 4, 11, 8, -1, -1, -1)",
-                "scr_TS_Build_Option(10, (xx - 80), (yy + (sep * 8.5)), 70, 14, \"ALT ESCAPE THEME\", \"OFF-ON-\", 9, 4, 11, 8, -1, 12, -1)"
+                """
+                    scr_TS_Build_Option(10, (xx - 80), (yy + sep * 8.5), 70, 14, "ALT ESCAPE THEME", "OFF-ON-", 9, 4, 11, 8, -1, -1, -1)
+                """,
+                """
+                    scr_TS_Build_Option(10, (xx - 80), (yy + sep * 8.5), 70, 14, "ALT ESCAPE THEME", "OFF-ON-", 9, 4, 11, 8, -1, 12, -1)
+                """
             );
 
             ts_setup_menu = ts_setup_menu.Replace(
                 """
-                    scr_TS_Build_Option(11, (xx + 80), (yy + (sep * 8.5)), 70, 14, "SHOW UNEXPLORED MAP", "OFF-ON-", 10, 4, -1, 9, 10, -1, -1)
+                    scr_TS_Build_Option(11, (xx + 80), (yy + sep * 8.5), 70, 14, "SHOW UNEXPLORED MAP", "OFF-ON-", 10, 4, -1, 9, 10, -1, -1)
                 """,
                 """
-                    scr_TS_Build_Option(11, (xx + 80), (yy + (sep * 8.5)), 70, 14, "SHOW UNEXPLORED MAP", "OFF-ON-", 10, 4, -1, 9, 10, 12, -1)
+                    scr_TS_Build_Option(11, (xx + 80), (yy + sep * 8.5), 70, 14, "SHOW UNEXPLORED MAP", "OFF-ON-", 10, 4, -1, 9, 10, 12, -1)
                     scr_TS_Build_Option(12, xx, (yy + (sep * 10)), 110, 14, "ROOM NAME ON HUD", "NONE-WITH FADE-ALWAYS-", 11, 4, 11, -1, 10, -1, -1)
                 """
             );
@@ -387,20 +391,20 @@ namespace YAPR_LIB.Patches.QoL
             var world_load_code = gmData.Code.ByName("gml_Script_World_Load");
             var world_load = Decompiler.Decompile(world_load_code, decompileContext);
 
-            var stringPrecedingInsert = """
-                                                if (obj_NETWORK.Connection_Pos > -1)
-                                                    NET_Apply_Shared_Data()
-                                        """;
-            var insertIndex = world_load.IndexOf(stringPrecedingInsert) + stringPrecedingInsert.Length + 1;
+            world_load = world_load.Replace(
+                """
+                        if (obj_NETWORK.Connection_Pos > -1)
+                            NET_Apply_Shared_Data()
 
+                """,
+                """
+                        if (obj_NETWORK.Connection_Pos > -1)
+                            NET_Apply_Shared_Data()
+                        global.CURRENT_ROOM = scr_Current_Room_Name(Screen_X, Screen_Y)
+                        global.ROOM_NAME_REMAINING_DISPLAY_TIME = global.ROOM_NAME_TIME_TO_DISPLAY
 
-            var newCode = $$"""
-                            global.CURRENT_ROOM = scr_Current_Room_Name(Screen_X, Screen_Y)
-                            global.ROOM_NAME_REMAINING_DISPLAY_TIME = global.ROOM_NAME_TIME_TO_DISPLAY
-
-                            """;
-
-            world_load = world_load.Insert(insertIndex, newCode);
+                """
+            );
 
             world_load_code.ReplaceGML(world_load, gmData);
 
@@ -408,21 +412,22 @@ namespace YAPR_LIB.Patches.QoL
             var obj_Elevator_Step_0_code = gmData.Code.ByName("gml_Object_obj_Elevator_Step_0");
             var obj_Elevator_Step_0 = Decompiler.Decompile(obj_Elevator_Step_0_code, decompileContext);
 
-            insertIndex = obj_Elevator_Step_0.IndexOf("    if (obj_Samus.Dead > 0)\n");
-
-            newCode = $$"""
-                        global.CURRENT_ROOM = ""
-
-                        """;
-
-            obj_Elevator_Step_0 = obj_Elevator_Step_0.Insert(insertIndex, newCode);
+            obj_Elevator_Step_0 = obj_Elevator_Step_0.Replace(
+                """
+                    if (obj_Samus.Dead > 0)
+                """,
+                """
+                    global.CURRENT_ROOM = ""
+                    if (obj_Samus.Dead > 0)
+                """
+            );
 
             obj_Elevator_Step_0 = obj_Elevator_Step_0.Replace(
                 """
                             stop = 1
 
                 """,
-              $$"""
+                """
                         {
                             stop = 1
                             var screen_x = floor((x / global.GAME_SCREEN_W))
@@ -468,11 +473,7 @@ namespace YAPR_LIB.Patches.QoL
                     {
                         if (global.ROOM_NAME_ON_HUD == 1 && global.ROOM_NAME_REMAINING_DISPLAY_TIME > 0)
                         {
-                            //var fade_in = (global.ROOM_NAME_TIME_TO_DISPLAY * 0.9)
                             var fade_out = (global.ROOM_NAME_TIME_TO_DISPLAY * 0.1)
-                            //if (global.ROOM_NAME_REMAINING_DISPLAY_TIME >= fade_in && global.ROOM_NAME_REMAINING_DISPLAY_TIME <= global.ROOM_NAME_TIME_TO_DISPLAY)
-                            //    draw_set_alpha((global.ROOM_NAME_TIME_TO_DISPLAY - global.ROOM_NAME_REMAINING_DISPLAY_TIME) / fade_in)
-                            //else
                             if (global.ROOM_NAME_REMAINING_DISPLAY_TIME >= 0 && global.ROOM_NAME_REMAINING_DISPLAY_TIME <= fade_out)
                                 draw_set_alpha(global.ROOM_NAME_REMAINING_DISPLAY_TIME / fade_out)
                             else
@@ -514,10 +515,10 @@ namespace YAPR_LIB.Patches.QoL
 
             scr_Load_Options = scr_Load_Options.Replace(
                 """
-                global.SHOW_UNEXPLORED_MAP = ini_read_real("GAME OPTIONS", "Show Unexplored Map", 0)
+                global.SHOW_UNEXPLORED_MAP = clamp(round(global.SHOW_UNEXPLORED_MAP), 0, 1)
                 """,
                 """
-                global.SHOW_UNEXPLORED_MAP = ini_read_real("GAME OPTIONS", "Show Unexplored Map", 0)
+                global.SHOW_UNEXPLORED_MAP = clamp(round(global.SHOW_UNEXPLORED_MAP), 0, 1)
                 global.ROOM_NAME_ON_HUD = ini_read_real("GAME OPTIONS", "Room Name on HUD", 0)
                 global.ROOM_NAME_ON_HUD = clamp(round(global.ROOM_NAME_ON_HUD), 0, 2)
                 """

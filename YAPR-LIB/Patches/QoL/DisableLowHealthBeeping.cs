@@ -17,8 +17,12 @@ namespace YAPR_LIB.Patches.QoL
             var ts_setup_menu = Decompiler.Decompile(ts_setup_menu_code, decompileContext);
 
             ts_setup_menu = ts_setup_menu.Replace(
-                "scr_TS_Build_Option(6, (xx - 80), (yy + sep * 5.5), 70, 14, \"BGM VOLUME\", \"\", 5, 7, 7, 3, -1, -1, -1)",
-                "scr_TS_Build_Option(6, (xx - 80), (yy + sep * 5.5), 70, 14, \"BGM VOLUME\", \"\", 5, 7, 7, 3, -1, 8, -1)"
+                """
+                        scr_TS_Build_Option(6, (xx - 80), (yy + sep * 5.5), 70, 14, "BGM VOLUME", "", 5, 7, 7, 3, -1, -1, -1)
+                """,
+                """
+                        scr_TS_Build_Option(6, (xx - 80), (yy + sep * 5.5), 70, 14, "BGM VOLUME", "", 5, 7, 7, 3, -1, 8, -1)
+                """
             );
 
             ts_setup_menu = ts_setup_menu.Replace(
@@ -110,8 +114,8 @@ namespace YAPR_LIB.Patches.QoL
                 """,
                 """
                     global.ASPECT_RATIO = 3
-                    global.LOW_HP_BEEP = ini_read_real("GAME OPTIONS", "Low HP Beep", 1)
-                    global.LOW_HP_BEEP = clamp(round(global.LOW_HP_BEEP), 0, 1)
+                global.LOW_HP_BEEP = ini_read_real("GAME OPTIONS", "Low HP Beep", 1)
+                global.LOW_HP_BEEP = clamp(round(global.LOW_HP_BEEP), 0, 1)
                 """
             );
 
