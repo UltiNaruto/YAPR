@@ -88,6 +88,7 @@ public class Patcher
 #if DEBUG
         Patches.Debug.AddSavingGameSaveAsJSON.Apply(gmData, decompileContext);
         Patches.Debug.DrawScreenCoords.Apply(gmData, decompileContext);
+        Patches.Debug.WinTheGame.Apply(gmData, decompileContext);
 #endif
 
         if (randomizerConfig.LevelData.Room == Room.rm_Zebeth)
