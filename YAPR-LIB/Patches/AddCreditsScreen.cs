@@ -14,27 +14,6 @@ namespace YAPR_LIB.Patches
             if (creditsString is null)
                 return;
 
-            CodeUtils.CreateFunction(
-                gmData,
-                "gml_Script_scr_calculate_credits_length",
-                """
-                var credits = argument0;
-                var len = 50
-                var sub_texts = []
-                for (var i = 0; i < array_length_2d(credits, 0); i++)
-                {
-                    len += 50
-                    sub_texts = credits[0, i]
-                    for (var j = 0; j < array_length_1d(sub_texts); j++)
-                        len += 20
-                }
-                if (len == 50)
-                return 0;
-                len += 20
-                return len
-                """
-            );
-
             var obj_End_Screen_Create_0_code = gmData.Code.ByName("gml_Object_obj_End_Screen_Create_0");
             var obj_End_Screen_Create_0 = Decompiler.Decompile(obj_End_Screen_Create_0_code, decompileContext);
             var init_credits = "Credits = [\n";
@@ -78,7 +57,7 @@ namespace YAPR_LIB.Patches
             init_credits += """
                             Credits_Scroll = 0
                             Credits_Scroll_Start_Time = 20
-                            Credits_Displayed_Time = scr_calculate_credits_length(Credits)
+                            Credits_Displayed_Time = scr_Calculate_Credits_Length(Credits)
                             Credits_Scroll_End_Time = (Credits_Displayed_Time - 50)
                             """;
 

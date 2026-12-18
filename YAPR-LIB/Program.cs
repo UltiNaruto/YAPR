@@ -58,6 +58,9 @@ public class Patcher
 
         var decompileContext = new GlobalDecompileContext(gmData, false);
 
+        // Import all custom functions into the game
+        Patches.CustomFunctions.CustomFunctions.Apply(gmData);
+
         // Import custom sprites into the game
         Patches.CustomSprites.Apply(gmData);
 
