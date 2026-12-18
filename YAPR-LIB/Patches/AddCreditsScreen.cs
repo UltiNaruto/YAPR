@@ -16,7 +16,7 @@ namespace YAPR_LIB.Patches
 
             var obj_End_Screen_Create_0_code = gmData.Code.ByName("gml_Object_obj_End_Screen_Create_0");
             var obj_End_Screen_Create_0 = Decompiler.Decompile(obj_End_Screen_Create_0_code, decompileContext);
-            var init_credits = "Credits = [\n";
+            /*var init_credits = "Credits = [\n";
             foreach (var entry in creditsString)
             {
                 init_credits += $$"""
@@ -53,15 +53,87 @@ namespace YAPR_LIB.Patches
             init_credits += """
                             ]
                                 
-                            """;
+                            """;*/
+            var init_credits = """
+                               Credits = ds_map_create()
+                               Credits_Categories = ds_list_create()
+
+                               // Original Game Credits
+                               var list = ds_list_create()
+                               ds_list_add(list, "")
+                               ds_map_add(Credits, "STAFF CREDITS", list)
+                               ds_list_add(Credits_Categories, "STAFF CREDITS")
+                               list = ds_list_create()
+                               ds_list_add(list, "VACANTSHADE")
+                               ds_list_add(list, "")
+                               ds_map_add(Credits, "PROGRAMMING", list)
+                               ds_list_add(Credits_Categories, "PROGRAMMING")
+                               list = ds_list_create()
+                               ds_list_add(list, "LOEDER - 8-BIT AUDIO")
+                               ds_list_add(list, "MINIMACRO SOUND - 8-BIT AUDIO")
+                               ds_list_add(list, "METROID RECON")
+                               ds_list_add(list, "")
+                               ds_map_add(Credits, "SOUND", list)
+                               ds_list_add(Credits_Categories, "SOUND")
+                               list = ds_list_create()
+                               ds_list_add(list, "OMEGACHAINO - VARIOUS GRAPHICS")
+                               ds_list_add(list, "METROID VIOLINIST - SHIP GRAPHICS")
+                               ds_list_add(list, "SMITHY GCN - RIDLEY GRAPHICS")
+                               ds_list_add(list, "")
+                               ds_list_add(list, "NESMAPS.COM - RIPPED GRAPHICS")
+                               ds_list_add(list, "SPRITERS-RESOURCE.COM - RIPPED GRAPHICS")
+                               ds_list_add(list, "GUSSPRINT - RIPPED GRAPHICS")
+                               ds_list_add(list, "")
+                               ds_map_add(Credits, "GRAPHICS", list)
+                               ds_list_add(Credits_Categories, "GRAPHICS")
+                               list = ds_list_create()
+                               ds_list_add(list, "FAMILY AND FRIENDS WHO TESTED THE GAME.")
+                               ds_list_add(list, "STREAMERS AND ALL THOSE WHO SUPPORTED THE PROJECT.")
+                               ds_list_add(list, "NINTENDO FOR CREATING THE METROID SERIES.")
+                               ds_list_add(list, "")
+                               ds_map_add(Credits, "SPECIAL THANKS", list)
+                               ds_list_add(Credits_Categories, "SPECIAL THANKS")
+                               list = ds_list_create()
+                               ds_list_add(list, "THIS GAME IS A PURELY WORK OF FANDOM.")
+                               ds_list_add(list, "IT IS COMPLETELY NONPROFIT AND NONCOMMERCIAL.")
+                               ds_list_add(list, "")
+                               ds_list_add(list, "")
+                               ds_map_add(Credits, "DISCLAIMER", list)
+                               ds_list_add(Credits_Categories, "DISCLAIMER")
+
+                               """;
+
+            foreach (var entry in creditsString)
+            {
+                init_credits += """
+                                list = ds_list_create()
+
+                                """;
+                foreach (var desc in entry.Description)
+                {
+                    init_credits += $$"""
+                                      ds_list_add(list, "{{desc.ToUpper()}}")
+
+                                      """;
+                }
+
+                init_credits += $$"""
+                                  ds_list_add(list, "")
+                                  ds_map_add(Credits, "{{entry.Header.ToUpper()}}", list)
+                                  ds_list_add(Credits_Categories, "{{entry.Header.ToUpper()}}")
+
+                                  """;
+            }
             init_credits += """
+                            Credits_Translation_Speed = 1
+                            Credits_Font = font_Metroid
                             Credits_Scroll = 0
-                            Credits_Scroll_Start_Time = 20
-                            Credits_Displayed_Time = scr_Calculate_Credits_Length(Credits)
-                            Credits_Scroll_End_Time = (Credits_Displayed_Time - 50)
+                            Credits_Scroll_Start_Time = 20 * Credits_Translation_Speed
+                            Credits_Displayed_Time = scr_Calculate_Credits_Length(Credits, Credits_Categories)
+                            Credits_Scroll_End_Time = (Credits_Displayed_Time - 50) * Credits_Translation_Speed
+
                             """;
 
-            // patching the menu so you get only the planet you're playing            
             obj_End_Screen_Create_0 = obj_End_Screen_Create_0.Replace(
                 """
                 Go_To_Room = 1
@@ -89,11 +161,11 @@ namespace YAPR_LIB.Patches
                         if (Timer < Credits_Scroll_End_Time)
                         {
                             if (Timer > Credits_Scroll_Start_Time)
-                                Credits_Scroll++
+                                Credits_Scroll += Credits_Translation_Speed
                             obj_Samus_Ending.Timer = 0
                         }
                         obj_Samus_Ending.Active = Timer > Credits_Scroll_End_Time
-                        obj_Samus_Ending.visible = Timer > Credits_Scroll_End_Time
+                        obj_Samus_Ending.Visible = Timer > Credits_Scroll_End_Time
                     """
                 );
 
@@ -139,50 +211,70 @@ namespace YAPR_LIB.Patches
                         }
                         else
                         {
+                            var cx = camera_get_view_x(view_camera[0])
+                            var cy = camera_get_view_y(view_camera[0])
+                            var cw = camera_get_view_width(view_camera[0])
+                            var ch = camera_get_view_height(view_camera[0])
+
+                            var font_bak = draw_get_font()
+                            var cat_count = ds_list_size(Credits_Categories)
+
                             if (Timer >= Credits_Scroll_End_Time && Timer <= Credits_Displayed_Time)
                                 draw_set_alpha((1 - ((Timer - Credits_Scroll_End_Time) / (Credits_Displayed_Time - Credits_Scroll_End_Time))))
+
                             if (Timer <= Credits_Displayed_Time)
                             {
                                 var c = c_black
-                                draw_rectangle_color(0, 0, global.CAMERA_W, global.CAMERA_H, c, c, c, c, 0)
+                                draw_rectangle_color(cx, cy, cx + cw, cy + ch, c, c, c, c, 0)
                             }
-                            if (Timer > Credits_Scroll_Start_Time && array_length_2d(Credits, 0) > 0)
+
+                            if (Timer > Credits_Scroll_Start_Time)
                             {
-                                var xx = (global.CAMERA_W - global.GAME_SCREEN_W)
-                                var yy = (global.CAMERA_H - Credits_Scroll)
-                                var pickup = []
-                                draw_set_color(c_white)
-                                draw_set_font(font_Mago2)
+                                var xx = 168
+                                var yy = ch - Credits_Scroll
+                                draw_set_font(Credits_Font)
+                                var font_size = string_height("A")
                                 draw_set_halign(fa_center)
-                                draw_set_color(c_green)
-                                draw_text_transformed(xx, yy, "MAJOR ITEM LOCATIONS", 3, 3, 0)
-                                yy += 40
-                                for (var i = 0; i < array_length_2d(Credits, 0); i++)
+
+                                for (var i = 0; i < cat_count; i++)
                                 {
-                                    pickup = Credits[0, i]
-                                    if (yy >= 0 && yy < global.CAMERA_H)
+                                    var cat = ds_list_find_value(Credits_Categories, i)
+                                    var entry_count = 0
+                                    var entry = -1
+
+                                    if (ds_map_exists(Credits, cat))
                                     {
-                                        draw_set_color(c_green)
-                                        draw_text_transformed(xx, yy, pickup[0], 2, 2, 0)
+                                        entry = ds_map_find_value(Credits, cat)
+                                        entry_count = ds_list_size(entry)
                                     }
-                                    if (array_length_1d(pickup) < 2)
-                                        continue;
-                                    yy += 10
-                                    var pickup_locations = pickup[1]
-                                    for (var j = 0; j < array_length_1d(pickup_locations); j++)
+
+                                    draw_set_color(c_red)
+                                    if (entry_count == 0 || (entry_count == 1 && ds_list_find_value(entry, 0) == ""))
+                                        draw_text_transformed(xx, yy, cat, 2.5, 2.5, 0)
+                                    else
+                                        draw_text_transformed(xx, yy, cat, 1.5, 1.5, 0)
+
+                                    yy += 1.5 * font_size
+                                    if (entry_count == 1 && ds_list_find_value(entry, 0) == "")
+                                        yy += 2 * font_size
+                                    else
                                     {
-                                        yy += 20
-                                        if (yy >= 0 && yy < global.CAMERA_H)
+                                        yy += 5
+                                        for (var j = 0; j < entry_count; j++)
                                         {
+                                            var sub_entry = ds_list_find_value(entry, j)
                                             draw_set_color(c_white)
-                                            draw_text_transformed(xx, yy, pickup_locations[j], 1.5, 1.5, 0)
+                                            draw_text(xx, yy, sub_entry)
+                                            yy += font_size + 5
                                         }
                                     }
-                                    yy += 30
                                 }
+
+                                draw_set_font(font_bak)
                                 draw_set_halign(fa_left)
                                 draw_set_color(c_white)
                             }
+                            draw_set_alpha(1)
                         }
                     """
                 );
