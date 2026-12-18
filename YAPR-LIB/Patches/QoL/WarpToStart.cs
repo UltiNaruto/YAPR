@@ -22,14 +22,16 @@ namespace YAPR_LIB.Patches.QoL
                 draw_set_alpha(1)
                 """,
                 """
-                xx = ((center_x - global.CAMERA_W) - Pause_Menu_X)
+                xx = center_x - global.CAMERA_W - Pause_Menu_X
                 yy = center_y
                 c = c_black
                 if (Pause_Cursor == 1 && Pause_Menu_Select == 1)
                     c = make_color_rgb(25, 75, 150)
+                if (Escaping > 0 || obj_Samus.Riding > 0)
+                    c_main = 8421504
                 scr_Draw_Text_Outline(xx, yy, "WARP TO START", c_main, c, font_Metroid)
-                xx = ((center_x - global.CAMERA_W) - Pause_Menu_X)
-                yy = (center_y + 25)
+                xx = center_x - global.CAMERA_W - Pause_Menu_X
+                yy = center_y + 25
                 c = c_black
                 if (Pause_Cursor == 2 && Pause_Menu_Select == 1)
                     c = make_color_rgb(25, 75, 150)
@@ -45,6 +47,19 @@ namespace YAPR_LIB.Patches.QoL
             var scr_Handle_Pause_Menu = Decompiler.Decompile(scr_Handle_Pause_Menu_code, decompileContext);
 
             scr_Handle_Pause_Menu = scr_Handle_Pause_Menu.Replace(
+                """
+                if (obj_MAIN.Elevator_Transition > 0)
+                    allow_pause = 0
+                """,
+                """
+                if (obj_MAIN.Elevator_Transition > 0)
+                    allow_pause = 0
+                if (obj_Samus.Riding > 0)
+                    allow_pause = 0
+                """
+            );
+
+            scr_Handle_Pause_Menu = scr_Handle_Pause_Menu.Replace(
                 "Pause_Cursor = clamp(Pause_Cursor, 0, 1)",
                 "Pause_Cursor = clamp(Pause_Cursor, 0, 2)"
             );
@@ -55,7 +70,7 @@ namespace YAPR_LIB.Patches.QoL
                                 scr_Return_To_Title()
                 """,
                 """
-                            if (Pause_Cursor == 1 && Escaping == 0)
+                            if (Pause_Cursor == 1 && Escaping == 0 && obj_Samus.Riding == 0)
                             {
                                 global.RUN_DATA[(2 << 0)] += 1
                                 scr_Replay_Add_Stamp(2, 7)
@@ -64,22 +79,6 @@ namespace YAPR_LIB.Patches.QoL
                                 Pause_Trans = -1
                                 Screen_Cover_Alpha = 1
                                 Screen_Cover_Dir = -1
-                                if (obj_Samus.Riding == 1)
-                                {
-                                    with (obj_Elevator)
-                                    {
-                                        if (point_distance(obj_Samus.x, obj_Samus.y, x, y) < 25)
-                                        {
-                                            x = Starting_X
-                                            y = Starting_Y
-                                            Current_Distance = 0
-                                            Moving = 0
-                                        }
-                                    }
-                                    obj_Samus.Riding = 0
-                                    if (audio_is_playing(sfx_Elevator_Hum) == 1)
-                                        stop_sfx(0)
-                                }
                                 obj_Samus.x = global.START_LOCATION_X
                                 obj_Samus.y = global.START_LOCATION_Y
                                 obj_Samus.Grounded = 1
