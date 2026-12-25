@@ -15,7 +15,6 @@ namespace YAPR_LIB.Utils
         {
             if (images is null || images.Length == 0)
                 throw new Exception($"Cannot create sprite {spriteName} with no image!");
-            var tex_str = default(UndertaleString);
             var tex = default(UndertaleTexturePageItem);
             var spr = new UndertaleSprite();
 
@@ -29,11 +28,8 @@ namespace YAPR_LIB.Utils
                 if (TextureMaxY - srcY < img.Height)
                     throw new Exception("Cannot add newer sprites! Texture page is full!");
 
-                tex_str = new UndertaleString($"PageItem {gmData.TexturePageItems.Count}");
-                gmData.Strings.Add(tex_str);
-
                 tex = new UndertaleTexturePageItem();
-                tex.Name = tex_str;
+                tex.Name = gmData.Strings.MakeString($"PageItem {gmData.TexturePageItems.Count}", true);
                 tex.BoundingWidth = (ushort)targetW;
                 tex.BoundingHeight = (ushort)targetH;
                 tex.SourceX = (ushort)srcX;
@@ -56,10 +52,7 @@ namespace YAPR_LIB.Utils
                 srcX += tex.SourceWidth;
             }
 
-            var str = new UndertaleString(spriteName);
-            gmData.Strings.Add(str);
-
-            spr.Name = str;
+            spr.Name = gmData.Strings.MakeString(spriteName, true);
             spr.Transparent = false;
             spr.Preload = false;
             spr.Smooth = false;
@@ -76,17 +69,13 @@ namespace YAPR_LIB.Utils
         {
             if (src is null || src.Length == 0)
                 throw new Exception($"Cannot get sprite {spriteName} with no source coordinates!");
-            var tex_str = default(UndertaleString);
             var tex = default(UndertaleTexturePageItem);
             var spr = new UndertaleSprite();
 
             foreach (var s in src)
             {
-                tex_str = new UndertaleString($"PageItem {gmData.TexturePageItems.Count}");
-                gmData.Strings.Add(tex_str);
-
                 tex = new UndertaleTexturePageItem();
-                tex.Name = tex_str;
+                tex.Name = gmData.Strings.MakeString($"PageItem {gmData.TexturePageItems.Count}", true);
                 tex.BoundingWidth = (ushort)targetW;
                 tex.BoundingHeight = (ushort)targetH;
                 tex.SourceX = (ushort)s.X;
@@ -106,10 +95,7 @@ namespace YAPR_LIB.Utils
                 });
             }
 
-            var str = new UndertaleString(spriteName);
-            gmData.Strings.Add(str);
-
-            spr.Name = str;
+            spr.Name = gmData.Strings.MakeString(spriteName, true);
             spr.Transparent = false;
             spr.Preload = false;
             spr.Smooth = false;

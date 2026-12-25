@@ -58,12 +58,8 @@ namespace YAPR_LIB.Patches
             if (new_pickup_obj_sprite is null) return;
 
             // Events
-
-            var obj_randomizerItem__Create_0_code_str = new UndertaleString($"gml_Object_obj_RandomizerItem_{idx}_Create_0");
-            gmData.Strings.Add(obj_randomizerItem__Create_0_code_str);
-
             var obj_randomizerItem__Create_0_code = new UndertaleCode();
-            obj_randomizerItem__Create_0_code.Name = obj_randomizerItem__Create_0_code_str;
+            obj_randomizerItem__Create_0_code.Name = gmData.Strings.MakeString($"gml_Object_obj_RandomizerItem_{idx}_Create_0", true);
             var code = $$"""
                          event_inherited()
                          Item_Name = "{{pickup.Type}}"
@@ -80,26 +76,19 @@ namespace YAPR_LIB.Patches
 
                          """;
             if (obj_id >= 100083 && obj_id <= 100086)
-                code += "Active = 0";
-            code += "\n";
+                code += "Active = 0\n";
 
             obj_randomizerItem__Create_0_code.ReplaceGML(code, gmData);
             gmData.Code.Add(obj_randomizerItem__Create_0_code);
 
-            var obj_randomizerItem__PreCreate_0_code_str = new UndertaleString($"gml_Object_obj_RandomizerItem_{idx}_PreCreate_0");
-            gmData.Strings.Add(obj_randomizerItem__PreCreate_0_code_str);
-
             var obj_randomizerItem__PreCreate_0_code = new UndertaleCode();
-            obj_randomizerItem__PreCreate_0_code.Name = obj_randomizerItem__PreCreate_0_code_str;
+            obj_randomizerItem__PreCreate_0_code.Name = gmData.Strings.MakeString($"gml_Object_obj_RandomizerItem_{idx}_PreCreate_0", true);
             obj_randomizerItem__PreCreate_0_code.ReplaceGML("event_inherited()\n", gmData);
 
             gmData.Code.Add(obj_randomizerItem__PreCreate_0_code);
 
-            var obj_randomizerItem__Step_0_code_str = new UndertaleString($"gml_Object_obj_RandomizerItem_{idx}_Step_0");
-            gmData.Strings.Add(obj_randomizerItem__Step_0_code_str);
-
             var obj_randomizerItem__Step_0_code = new UndertaleCode();
-            obj_randomizerItem__Step_0_code.Name = obj_randomizerItem__Step_0_code_str;
+            obj_randomizerItem__Step_0_code.Name = gmData.Strings.MakeString($"gml_Object_obj_RandomizerItem_{idx}_Step_0", true);
             obj_randomizerItem__Step_0_code.ReplaceGML(
               $$"""
                 Item_ID = {{idx}}
@@ -136,10 +125,6 @@ namespace YAPR_LIB.Patches
             gmData.Code.Add(obj_randomizerItem__Step_0_code);
 
             // Game object creation
-
-            var obj_randomizerItem__str = new UndertaleString($"obj_RandomizerItem_{idx}");
-            gmData.Strings.Add(obj_randomizerItem__str);
-
             var pickup_obj_event_create_0 = new UndertaleGameObject.Event();
             pickup_obj_event_create_0.Actions.Add(new UndertaleGameObject.EventAction()
             {
@@ -162,7 +147,7 @@ namespace YAPR_LIB.Patches
             pickup_obj.ObjectDefinition.Events[(int)EventType.Create].Add(pickup_obj_event_create_0);
             pickup_obj.ObjectDefinition.Events[(int)EventType.PreCreate].Add(pickup_obj_event_precreate_0);
             pickup_obj.ObjectDefinition.Events[(int)EventType.Step].Add(pickup_obj_event_step_0);
-            pickup_obj.ObjectDefinition.Name = obj_randomizerItem__str;
+            pickup_obj.ObjectDefinition.Name = gmData.Strings.MakeString($"obj_RandomizerItem_{idx}", true);
 
             gmData.GameObjects.Add(new_pickup_obj_type);
         }

@@ -11,9 +11,8 @@ namespace YAPR_LIB.Utils
         {
             void AddVariable(UndertaleData gmData, string varName)
             {
-                var varStr = new UndertaleString(varName);
+                var varStr = gmData.Strings.MakeString(varName, true);
 
-                gmData.Strings.Add(varStr);
                 gmData.Variables.Add(new UndertaleVariable()
                 {
                     NameStringID = gmData.Strings.IndexOf(varStr),
@@ -114,7 +113,7 @@ namespace YAPR_LIB.Utils
                 throw new Exception($"Function already exists: {name}");
 
             var funcCode = new UndertaleCode();
-            funcCode.Name = gmData.Strings.MakeString(name);
+            funcCode.Name = gmData.Strings.MakeString(name, true);
 
             if (!isEvent)
             {
@@ -123,7 +122,7 @@ namespace YAPR_LIB.Utils
                 if (gmData.Scripts.ByName(shortName) is null)
                 {
                     funcScript = new UndertaleScript();
-                    funcScript.Name = gmData.Strings.MakeString(shortName);
+                    funcScript.Name = gmData.Strings.MakeString(shortName, true);
                     funcScript.Code = funcCode;
                     gmData.Scripts.Add(funcScript);
                 }
@@ -131,7 +130,7 @@ namespace YAPR_LIB.Utils
                 if (gmData.Functions.ByName(shortName) is null)
                 {
                     funcFunc = new UndertaleFunction();
-                    funcFunc.Name = gmData.Strings.MakeString(shortName);
+                    funcFunc.Name = gmData.Strings.MakeString(shortName, true);
                     funcFunc.NameStringID = gmData.Strings.IndexOf(funcFunc.Name);
                     gmData.Functions.Add(funcFunc);
                 }
@@ -183,7 +182,7 @@ namespace YAPR_LIB.Utils
                 codeLocals.Locals.Add(new UndertaleCodeLocals.LocalVar()
                 {
                     Index = 0,
-                    Name = gmData.Strings.MakeString("arguments")
+                    Name = gmData.Strings.MakeString("arguments", true)
                 });
             }
 

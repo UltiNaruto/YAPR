@@ -41,41 +41,34 @@ namespace YAPR_LIB.Patches.Fixes
             obj_Item_Tourian_Key = obj_Item_Tourian_Key.Clone();
 
             // Events
-            var obj_Item_Ridley_Key_Create_0_code_str = new UndertaleString("gml_Object_obj_Item_Ridley_Key_Create_0");
-            gmData.Strings.Add(obj_Item_Ridley_Key_Create_0_code_str);
-
             var obj_Item_Ridley_Key_Create_0_code = new UndertaleCode();
-            obj_Item_Ridley_Key_Create_0_code.Name = obj_Item_Ridley_Key_Create_0_code_str;
-            var code = """
-                       event_inherited()
-                       Active = 0
-                       Item_Name = "Tourian Key"
-                       Item_ID = 40
-                       Item_Type = 30
-                       Item_Quantity = 1
-                       Item_Acquired_Sound = sfx_Notify_Boss_Defeated
-                       Item_Text_Header = "TOURIAN KEY ACQUIRED"
-                       Item_Text_Description = "Opens Tourian access when all of the keys are retrieved"
-                       sprite_index = spr_ITEM_Tourian_Key
+            obj_Item_Ridley_Key_Create_0_code.Name = gmData.Strings.MakeString("gml_Object_obj_Item_Ridley_Key_Create_0", true);
+            obj_Item_Ridley_Key_Create_0_code.ReplaceGML(
+                """
+                event_inherited()
+                Active = 0
+                Item_Name = "Tourian Key"
+                Item_ID = 40
+                Item_Type = 30
+                Item_Quantity = 1
+                Item_Acquired_Sound = sfx_Notify_Boss_Defeated
+                Item_Text_Header = "TOURIAN KEY ACQUIRED"
+                Item_Text_Description = "Opens Tourian access when all of the keys are retrieved"
+                sprite_index = spr_ITEM_Tourian_Key
 
-                       """;
-            obj_Item_Ridley_Key_Create_0_code.ReplaceGML(code, gmData);
+                """,
+                gmData
+            );
             gmData.Code.Add(obj_Item_Ridley_Key_Create_0_code);
 
-            var obj_Item_Ridley_Key_PreCreate_0_code_str = new UndertaleString("gml_Object_obj_Item_Ridley_Key_PreCreate_0");
-            gmData.Strings.Add(obj_Item_Ridley_Key_PreCreate_0_code_str);
-
             var obj_Item_Ridley_Key_PreCreate_0_code = new UndertaleCode();
-            obj_Item_Ridley_Key_PreCreate_0_code.Name = obj_Item_Ridley_Key_PreCreate_0_code_str;
+            obj_Item_Ridley_Key_PreCreate_0_code.Name = gmData.Strings.MakeString("gml_Object_obj_Item_Ridley_Key_PreCreate_0", true);
             obj_Item_Ridley_Key_PreCreate_0_code.ReplaceGML("event_inherited()\n", gmData);
 
             gmData.Code.Add(obj_Item_Ridley_Key_PreCreate_0_code);
 
-            var obj_Item_Ridley_Key_Step_0_code_str = new UndertaleString("gml_Object_obj_Item_Ridley_Key_Step_0");
-            gmData.Strings.Add(obj_Item_Ridley_Key_Step_0_code_str);
-
             var obj_Item_Ridley_Key_Step_0_code = new UndertaleCode();
-            obj_Item_Ridley_Key_Step_0_code.Name = obj_Item_Ridley_Key_Step_0_code_str;
+            obj_Item_Ridley_Key_Step_0_code.Name = gmData.Strings.MakeString("gml_Object_obj_Item_Ridley_Key_Step_0", true);
             obj_Item_Ridley_Key_Step_0_code.ReplaceGML(
                 """
                 Item_ID = 40
@@ -105,9 +98,6 @@ namespace YAPR_LIB.Patches.Fixes
             gmData.Code.Add(obj_Item_Ridley_Key_Step_0_code);
 
             // Object creation
-            var obj_Item_Ridley_Key_str = new UndertaleString("obj_Item_Ridley_Key");
-            gmData.Strings.Add(obj_Item_Ridley_Key_str);
-
             var obj_Item_Ridley_Key_Create_0 = new UndertaleGameObject.Event();
             obj_Item_Ridley_Key_Create_0.Actions.Add(new UndertaleGameObject.EventAction()
             {
@@ -130,7 +120,7 @@ namespace YAPR_LIB.Patches.Fixes
             obj_Item_Ridley_Key.X = 4232;
             obj_Item_Ridley_Key.Y = 6856;
             obj_Item_Ridley_Key.ObjectDefinition = obj_Item_Tourian_Key;
-            obj_Item_Ridley_Key.ObjectDefinition.Name = obj_Item_Ridley_Key_str;
+            obj_Item_Ridley_Key.ObjectDefinition.Name = gmData.Strings.MakeString("obj_Item_Ridley_Key", true);
             obj_Item_Ridley_Key.ObjectDefinition.Events[(int)EventType.Create].Add(obj_Item_Ridley_Key_Create_0);
             obj_Item_Ridley_Key.ObjectDefinition.Events[(int)EventType.PreCreate].Add(obj_Item_Ridley_Key_PreCreate_0);
             obj_Item_Ridley_Key.ObjectDefinition.Events[(int)EventType.Step].Add(obj_Item_Ridley_Key_Step_0);
@@ -157,41 +147,34 @@ namespace YAPR_LIB.Patches.Fixes
             obj_Item_Big_Missile_def = obj_Item_Big_Missile_def.Clone();
 
             // Events
-            var obj_Item_Big_Missile_Create_0_code_str = new UndertaleString("gml_Object_obj_Item_Big_Missile_Create_0");
-            gmData.Strings.Add(obj_Item_Big_Missile_Create_0_code_str);
-
             var obj_Item_Big_Missile_Create_0_code = new UndertaleCode();
-            obj_Item_Big_Missile_Create_0_code.Name = obj_Item_Big_Missile_Create_0_code_str;
-            var code = """
-                       event_inherited()
-                       Active = 0
-                       Item_Name = "Tourian Key"
-                       Item_ID = 41
-                       Item_Type = 16
-                       Item_Quantity = 75
-                       Item_Acquired_Sound = bgm_Minor_Item_Get
-                       Item_Text_Header = "BIG MISSILE TANK ACQUIRED"
-                       Item_Text_Description = "Missile capacity increased by 75"
-                       sprite_index = spr_ITEM_Big_Missile
+            obj_Item_Big_Missile_Create_0_code.Name = gmData.Strings.MakeString("gml_Object_obj_Item_Big_Missile_Create_0", true);
+            obj_Item_Big_Missile_Create_0_code.ReplaceGML(
+                """
+                event_inherited()
+                Active = 0
+                Item_Name = "Big Missile Tank"
+                Item_ID = 41
+                Item_Type = 16
+                Item_Quantity = 75
+                Item_Acquired_Sound = bgm_Minor_Item_Get
+                Item_Text_Header = "BIG MISSILE TANK ACQUIRED"
+                Item_Text_Description = "Missile capacity increased by 75"
+                sprite_index = spr_ITEM_Big_Missile
 
-                       """;
-            obj_Item_Big_Missile_Create_0_code.ReplaceGML(code, gmData);
+                """,
+                gmData
+            );
             gmData.Code.Add(obj_Item_Big_Missile_Create_0_code);
 
-            var obj_Item_Big_Missile_PreCreate_0_code_str = new UndertaleString("gml_Object_obj_Item_Big_Missile_PreCreate_0");
-            gmData.Strings.Add(obj_Item_Big_Missile_PreCreate_0_code_str);
-
             var obj_Item_Big_Missile_PreCreate_0_code = new UndertaleCode();
-            obj_Item_Big_Missile_PreCreate_0_code.Name = obj_Item_Big_Missile_PreCreate_0_code_str;
+            obj_Item_Big_Missile_PreCreate_0_code.Name = gmData.Strings.MakeString("gml_Object_obj_Item_Big_Missile_PreCreate_0", true);
             obj_Item_Big_Missile_PreCreate_0_code.ReplaceGML("event_inherited()\n", gmData);
 
             gmData.Code.Add(obj_Item_Big_Missile_PreCreate_0_code);
 
-            var obj_Item_Big_Missile_Step_0_code_str = new UndertaleString("gml_Object_obj_Item_Big_Missile_Step_0");
-            gmData.Strings.Add(obj_Item_Big_Missile_Step_0_code_str);
-
             var obj_Item_Big_Missile_Step_0_code = new UndertaleCode();
-            obj_Item_Big_Missile_Step_0_code.Name = obj_Item_Big_Missile_Step_0_code_str;
+            obj_Item_Big_Missile_Step_0_code.Name = gmData.Strings.MakeString("gml_Object_obj_Item_Big_Missile_Step_0", true);
             obj_Item_Big_Missile_Step_0_code.ReplaceGML(
                 """
                 Item_ID = 41
@@ -221,9 +204,6 @@ namespace YAPR_LIB.Patches.Fixes
             gmData.Code.Add(obj_Item_Big_Missile_Step_0_code);
 
             // Object creation
-            var obj_Item_Big_Missile_str = new UndertaleString("obj_Item_Ridley_Big_Missile");
-            gmData.Strings.Add(obj_Item_Big_Missile_str);
-
             var obj_Item_Big_Missile_Create_0 = new UndertaleGameObject.Event();
             obj_Item_Big_Missile_Create_0.Actions.Add(new UndertaleGameObject.EventAction()
             {
@@ -246,7 +226,7 @@ namespace YAPR_LIB.Patches.Fixes
             obj_Item_Big_Missile.X = 4328;
             obj_Item_Big_Missile.Y = 6872;
             obj_Item_Big_Missile.ObjectDefinition = obj_Item_Big_Missile_def;
-            obj_Item_Big_Missile.ObjectDefinition.Name = obj_Item_Big_Missile_str;
+            obj_Item_Big_Missile.ObjectDefinition.Name = gmData.Strings.MakeString("obj_Item_Ridley_Big_Missile", true);
             obj_Item_Big_Missile.ObjectDefinition.Events[(int)EventType.Create].Add(obj_Item_Big_Missile_Create_0);
             obj_Item_Big_Missile.ObjectDefinition.Events[(int)EventType.PreCreate].Add(obj_Item_Big_Missile_PreCreate_0);
             obj_Item_Big_Missile.ObjectDefinition.Events[(int)EventType.Step].Add(obj_Item_Big_Missile_Step_0);
