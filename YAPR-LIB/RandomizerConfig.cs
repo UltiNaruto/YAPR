@@ -1,10 +1,11 @@
+using System.Text.Json;
 using System.Text.Json.Serialization;
 using YAPR_LIB.Utils;
 
 namespace YAPR_LIB
 {
     #region Structs
-    public class RandomizerConfig
+    public class RandomizerConfig : IJsonOnDeserialized
     {
         [JsonPropertyName("seed")]
         public int Seed { get; set; } = 0;
@@ -17,6 +18,12 @@ namespace YAPR_LIB
 
         [JsonPropertyName("level_data")]
         public LevelData LevelData { get; set; } = new();
+
+        public void OnDeserialized()
+        {
+            if (LevelData.Room != Room.rm_Zebeth && GameConfig.RemoveMorphRequirementForTheOverhang)
+                throw new JsonException("RemoveMorphRequirementForTheOverhang can only be enabled when the patched room is Zebeth!");
+        }
     }
 
     public class GameConfig
@@ -53,6 +60,9 @@ namespace YAPR_LIB
 
         [JsonPropertyName("required_amount_of_keys")]
         public int RequiredKeyAmount { get; set; } = 2;
+
+        [JsonPropertyName("remove_morph_requirement_for_the_overhang")]
+        public bool RemoveMorphRequirementForTheOverhang { get; set; } = false;
     }
 
     public class StartingLocation

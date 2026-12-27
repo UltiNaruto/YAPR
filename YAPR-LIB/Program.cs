@@ -112,6 +112,10 @@ public class Patcher
 
             // Separate the pickups from Ridley's death
             Patches.Fixes.SeparateRidleyPickupsFromDeath.Apply(gmData, decompileContext);
+
+            // Removes morph ball requirement for The Overhang in Zebeth
+            if (randomizerConfig.GameConfig.RemoveMorphRequirementForTheOverhang)
+                Patches.QoL.RemoveMorphRequirementForTheOverhang.Apply(gmData, randomizerConfig.LevelData.Room);
         }
 
         // Patching pickups
