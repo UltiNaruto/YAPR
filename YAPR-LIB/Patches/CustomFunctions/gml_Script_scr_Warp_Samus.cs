@@ -5,6 +5,11 @@ namespace YAPR_LIB.Patches.CustomFunctions
 {
     internal static class gml_Script_scr_Warp_Samus
     {
+        internal static string[] DependsOn()
+        {
+            return new string[0];
+        }
+
         internal static void Apply(UndertaleData gmData)
         {
             CodeUtils.CreateFunction(

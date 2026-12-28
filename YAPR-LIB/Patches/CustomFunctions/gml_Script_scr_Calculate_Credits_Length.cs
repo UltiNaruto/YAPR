@@ -5,6 +5,11 @@ namespace YAPR_LIB.Patches.CustomFunctions
 {
     internal static class gml_Script_scr_Calculate_Credits_Length
     {
+        internal static string[] DependsOn()
+        {
+            return new string[0];
+        }
+
         internal static void Apply(UndertaleData gmData)
         {
             CodeUtils.CreateFunction(
