@@ -7,7 +7,9 @@ namespace YAPR_LIB.Patches.CustomFunctions
     {
         internal static string[] DependsOn()
         {
-            return new string[0];
+            return new string[] {
+                "gml_Script_scr_Warp_Samus"
+            };
         }
 
         internal static void Apply(UndertaleData gmData)
@@ -26,14 +28,9 @@ namespace YAPR_LIB.Patches.CustomFunctions
                     scr_Go_to_Ending()
                 else
                 {
-                    obj_Samus.Riding = 0
-                    obj_Samus.x = ds_map_find_value(elevator, "destination_x")
-                    obj_Samus.y = ds_map_find_value(elevator, "destination_y")
-                    screen_x = floor((obj_Samus.x / global.GAME_SCREEN_W))
-                    screen_y = floor((obj_Samus.y / global.GAME_SCREEN_H))
-                    var xx = ((screen_x * global.GAME_SCREEN_W) - ((camera_get_view_width(view_camera[0]) - global.GAME_SCREEN_W) / 2))
-                    var yy = (screen_y * global.GAME_SCREEN_H)
-                    camera_set_view_pos(view_camera[0], xx, yy)
+                    var xx = ds_map_find_value(elevator, "destination_x")
+                    var yy = ds_map_find_value(elevator, "destination_y")
+                    scr_Warp_Samus(xx, yy)
                 }
                 return 1;
                 """
