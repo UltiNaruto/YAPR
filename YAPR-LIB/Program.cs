@@ -83,6 +83,7 @@ public class Patcher
         Patches.CustomPickupHandling.Apply(gmData, decompileContext);
         Patches.Fixes.AddTourianKeysToHUD.Apply(gmData, decompileContext);
         Patches.Fixes.AddTourianKeysToSaveSlot.Apply(gmData, decompileContext);
+        Patches.CustomPickups.HUD.DisallowSomeItemsInSaveSlot.Apply(gmData, decompileContext);
         Patches.CustomPickups.Replay.CustomItemsReplaySupport.Apply(gmData, decompileContext, randomizerConfig.LevelData.Room);
         Patches.Fixes.FixRipperDamageVulnerabilities.Apply(gmData, decompileContext);
         Patches.AddCreditsScreen.Apply(gmData, decompileContext, randomizerConfig.LevelData.Room, randomizerConfig.GameConfig.CreditsString);
