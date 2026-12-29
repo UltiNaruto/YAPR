@@ -3,9 +3,9 @@ using UndertaleModLib.Decompiler;
 
 namespace YAPR_LIB.Patches
 {
-    public static class CustomPickupHandling
+    internal static class CustomPickupHandling
     {
-        public static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext)
+        internal static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext)
         {
             // scr_Collect_Item
             var scr_Collect_Item_code = gmData.Code.ByName("gml_Script_scr_Collect_Item");

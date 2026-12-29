@@ -4,9 +4,9 @@ using YAPR_LIB.Utils;
 
 namespace YAPR_LIB.Patches
 {
-    public static class EditStartingArea
+    internal static class EditStartingArea
     {
-        public static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext, Room room, StartingLocation location)
+        internal static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext, Room room, StartingLocation location)
         {
             CodeUtils.AddGlobalVariables(gmData, decompileContext, new Dictionary<string, object>()
             {

@@ -3,9 +3,9 @@ using UndertaleModLib.Decompiler;
 
 namespace YAPR_LIB.Patches
 {
-    public static class CustomMessageBox
+    internal static class CustomMessageBox
     {
-        public static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext)
+        internal static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext)
         {
             // gml_Object_obj_MAIN_Create_0
             var obj_MAIN_Create_0_code = gmData.Code.ByName("gml_Object_obj_MAIN_Create_0");

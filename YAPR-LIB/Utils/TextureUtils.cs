@@ -5,13 +5,13 @@ using UndertaleModLib.Models;
 
 namespace YAPR_LIB.Utils
 {
-    public static class TextureUtils
+    internal static class TextureUtils
     {
         static readonly int TextureMinX = 42;
         //static readonly int TextureMinY = 1092;
         static readonly int TextureMaxX = 1024;
         static readonly int TextureMaxY = 2048;
-        public static UndertaleSprite CreateSprite(UndertaleData gmData, string spriteName, ref int srcX, ref int srcY, int targetW, int targetH, params Image[] images)
+        internal static UndertaleSprite CreateSprite(UndertaleData gmData, string spriteName, ref int srcX, ref int srcY, int targetW, int targetH, params Image[] images)
         {
             if (images is null || images.Length == 0)
                 throw new Exception($"Cannot create sprite {spriteName} with no image!");
@@ -77,7 +77,7 @@ namespace YAPR_LIB.Utils
             return spr;
         }
 
-        public static UndertaleSprite GetSprite(UndertaleData gmData, string spriteName, int targetW, int targetH, params Rectangle[] src)
+        internal static UndertaleSprite GetSprite(UndertaleData gmData, string spriteName, int targetW, int targetH, params Rectangle[] src)
         {
             if (src is null || src.Length == 0)
                 throw new Exception($"Cannot get sprite {spriteName} with no source coordinates!");
@@ -132,7 +132,7 @@ namespace YAPR_LIB.Utils
             return spr;
         }
 
-        public static void ReplaceTexture(this UndertaleTexturePageItem __instance, Image replaceImage, bool disposeImage = true)
+        internal static void ReplaceTexture(this UndertaleTexturePageItem __instance, Image replaceImage, bool disposeImage = true)
         {
             Image finalImage = replaceImage.Clone(x => x.Resize(__instance.SourceWidth, __instance.SourceHeight, KnownResamplers.Lanczos3));
 

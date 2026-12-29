@@ -4,9 +4,9 @@ using UndertaleModLib.Models;
 
 namespace YAPR_LIB.Patches.CustomPickups
 {
-    public static class CreateNothingPickup
+    internal static class CreateNothingPickup
     {
-        public static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext)
+        internal static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext)
         {
             var obj_Item_Nothing_PreCreate_0_code = new UndertaleCode();
             obj_Item_Nothing_PreCreate_0_code.Name = gmData.Strings.MakeString("gml_Object_obj_Item_Nothing_PreCreate_0", true);

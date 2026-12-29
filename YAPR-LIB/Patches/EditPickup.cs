@@ -5,7 +5,7 @@ using YAPR_LIB.Utils;
 
 namespace YAPR_LIB.Patches
 {
-    public static class EditPickup
+    internal static class EditPickup
     {
         static int GetIndexFromObjectIndex(Room room, int obj_id)
         {
@@ -22,7 +22,7 @@ namespace YAPR_LIB.Patches
             throw new NotImplementedException();
         }
 
-        public static void Apply(UndertaleData gmData, Text lockedText, Room room, int obj_id, Pickup pickup)
+        internal static void Apply(UndertaleData gmData, Text lockedText, Room room, int obj_id, Pickup pickup)
         {
             if (lockedText is null || lockedText.Header is null || lockedText.Description is null)
                 throw new ArgumentNullException();

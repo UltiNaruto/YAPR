@@ -3,9 +3,9 @@ using UndertaleModLib.Decompiler;
 
 namespace YAPR_LIB.Patches.CustomPickups.Globals
 {
-    public static class AddCustomItemsToGlobals
+    internal static class AddCustomItemsToGlobals
     {
-        public static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext)
+        internal static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext)
         {
             var int_Globals_References_code = gmData.Code.ByName("gml_Script_int_Globals_References");
             var int_Globals_References = Decompiler.Decompile(int_Globals_References_code, decompileContext);

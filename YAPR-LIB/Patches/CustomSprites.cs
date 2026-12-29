@@ -4,9 +4,9 @@ using YAPR_LIB.Utils;
 
 namespace YAPR_LIB.Patches
 {
-    public static class CustomSprites
+    internal static class CustomSprites
     {
-        public static void Apply(UndertaleData gmData)
+        internal static void Apply(UndertaleData gmData)
         {
             // First available slot in the texture page
             var x = 42;

@@ -5,9 +5,9 @@ using UndertaleModLib.Models;
 
 namespace YAPR_LIB.Utils
 {
-    public static class CodeUtils
+    internal static class CodeUtils
     {
-        public static void AddVariables(UndertaleData gmData, params string[] varNames)
+        internal static void AddVariables(UndertaleData gmData, params string[] varNames)
         {
             void AddVariable(UndertaleData gmData, string varName)
             {
@@ -26,7 +26,7 @@ namespace YAPR_LIB.Utils
                 AddVariable(gmData, varName);
         }
 
-        public static void AddGlobalVariables(UndertaleData gmData, GlobalDecompileContext decompileContext, Dictionary<string, object> variablesToAdd)
+        internal static void AddGlobalVariables(UndertaleData gmData, GlobalDecompileContext decompileContext, Dictionary<string, object> variablesToAdd)
         {
             var title_screen_other_4_code = gmData.Code.ByName("gml_Object_obj_Title_Screen_Other_4");
             var title_screen_other_4 = Decompiler.Decompile(title_screen_other_4_code, decompileContext);

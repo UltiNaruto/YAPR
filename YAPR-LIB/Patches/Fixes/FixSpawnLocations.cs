@@ -3,9 +3,9 @@ using UndertaleModLib.Decompiler;
 
 namespace YAPR_LIB.Patches.Fixes
 {
-    public static class FixSpawnLocations
+    internal static class FixSpawnLocations
     {
-        public static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext)
+        internal static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext)
         {
             var scr_Spawn_Setup_code = gmData.Code.ByName("gml_Script_scr_Spawn_Setup");
             var scr_Spawn_Setup = Decompiler.Decompile(scr_Spawn_Setup_code, decompileContext);

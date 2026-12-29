@@ -3,9 +3,9 @@ using YAPR_LIB.Utils;
 
 namespace YAPR_LIB.Patches
 {
-    public static class RemoveChozoStatueSpheres
+    internal static class RemoveChozoStatueSpheres
     {
-        public static void Apply(UndertaleData gmData, Room room)
+        internal static void Apply(UndertaleData gmData, Room room)
         {
             var tiles_to_patch = default((int, int)[]);
 

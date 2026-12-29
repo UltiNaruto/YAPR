@@ -6,9 +6,9 @@ using YAPR_LIB.Extensions;
 
 namespace YAPR_LIB.Patches.Fixes
 {
-    public static class SeparateKraidPickupsFromDeath
+    internal static class SeparateKraidPickupsFromDeath
     {
-        public static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext)
+        internal static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext)
         {
             // Activate items on boss death
             var scr_Boss_Remove_code = gmData.Code.ByName("gml_Script_scr_Boss_Remove");

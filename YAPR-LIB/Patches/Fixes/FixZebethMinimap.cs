@@ -3,9 +3,9 @@ using UndertaleModLib;
 
 namespace YAPR_LIB.Patches.Fixes
 {
-    public static class FixZebethMinimap
+    internal static class FixZebethMinimap
     {
-        public static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext)
+        internal static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext)
         {
             var scr_Draw_Map_Screen_code = gmData.Code.ByName("gml_Script_scr_Draw_Map_Screen");
             var scr_Draw_Map_Screen = Decompiler.Decompile(scr_Draw_Map_Screen_code, decompileContext);

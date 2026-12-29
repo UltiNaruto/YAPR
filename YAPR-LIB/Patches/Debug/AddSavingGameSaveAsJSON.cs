@@ -3,9 +3,9 @@ using UndertaleModLib.Decompiler;
 
 namespace YAPR_LIB.Patches.Debug
 {
-    public static class AddSavingGameSaveAsJSON
+    internal static class AddSavingGameSaveAsJSON
     {
-        public static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext)
+        internal static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext)
         {
             var scr_Save_Data_Full_code = gmData.Code.ByName("gml_Script_scr_Save_Data_Full");
             var scr_Save_Data_Full = Decompiler.Decompile(scr_Save_Data_Full_code, decompileContext);

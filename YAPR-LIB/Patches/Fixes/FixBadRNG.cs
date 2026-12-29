@@ -3,9 +3,9 @@ using UndertaleModLib;
 
 namespace YAPR_LIB.Patches.Fixes
 {
-    public static class FixBadRNG
+    internal static class FixBadRNG
     {
-        public static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext)
+        internal static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext)
         {
             var obj_Enemy_Spawner_Create_0_code = gmData.Code.ByName("gml_Object_obj_Enemy_Spawner_Create_0");
             var obj_Enemy_Spawner_Create_0 = Decompiler.Decompile(obj_Enemy_Spawner_Create_0_code, decompileContext);

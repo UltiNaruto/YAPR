@@ -3,9 +3,9 @@ using UndertaleModLib.Decompiler;
 
 namespace YAPR_LIB.Patches.Fixes
 {
-    public static class FixRipperDamageVulnerabilities
+    internal static class FixRipperDamageVulnerabilities
     {
-        public static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext)
+        internal static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext)
         {
             var scr_Enemy_Build_code = gmData.Code.ByName("gml_Script_scr_Enemy_Build");
             var scr_Enemy_Build = Decompiler.Decompile(scr_Enemy_Build_code, decompileContext);

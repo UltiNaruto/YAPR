@@ -3,9 +3,9 @@ using UndertaleModLib.Decompiler;
 
 namespace YAPR_LIB.Patches.Fixes
 {
-    public static class AddTourianKeysToSaveSlot
+    internal static class AddTourianKeysToSaveSlot
     {
-        public static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext)
+        internal static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext)
         {
             var scr_TS_Draw_Save_code = gmData.Code.ByName("gml_Script_scr_TS_Draw_Save");
             var scr_TS_Draw_Save = Decompiler.Decompile(scr_TS_Draw_Save_code, decompileContext);

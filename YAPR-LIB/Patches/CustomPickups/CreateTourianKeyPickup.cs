@@ -4,9 +4,9 @@ using UndertaleModLib.Decompiler;
 
 namespace YAPR_LIB.Patches.CustomPickups
 {
-    public static class CreateTourianKeyPickup
+    internal static class CreateTourianKeyPickup
     {
-        public static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext)
+        internal static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext)
         {
             // Object creation
             var obj_Item_Tourian_Key_PreCreate_0_code = new UndertaleCode();

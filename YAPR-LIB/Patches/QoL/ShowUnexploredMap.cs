@@ -4,9 +4,9 @@ using YAPR_LIB.Utils;
 
 namespace YAPR_LIB.Patches.QoL
 {
-    public static class ShowUnexploredMap
+    internal static class ShowUnexploredMap
     {
-        public static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext, bool defaultValue)
+        internal static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext, bool defaultValue)
         {
             CodeUtils.AddGlobalVariables(gmData, decompileContext, new Dictionary<string, object>()
             {

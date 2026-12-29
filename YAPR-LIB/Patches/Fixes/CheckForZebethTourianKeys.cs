@@ -3,9 +3,9 @@ using UndertaleModLib;
 
 namespace YAPR_LIB.Patches.Fixes
 {
-    public static class CheckForZebethTourianKeys
+    internal static class CheckForZebethTourianKeys
     {
-        public static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext, int keyCount = 2)
+        internal static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext, int keyCount = 2)
         {
             var scr_Handle_Door_Transition_code = gmData.Code.ByName("gml_Script_scr_Handle_Door_Transition");
             var scr_Handle_Door_Transition = Decompiler.Decompile(scr_Handle_Door_Transition_code, decompileContext);

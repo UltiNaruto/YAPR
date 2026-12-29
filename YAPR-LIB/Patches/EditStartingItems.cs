@@ -4,9 +4,9 @@ using YAPR_LIB.Utils;
 
 namespace YAPR_LIB.Patches
 {
-    public static class EditStartingItems
+    internal static class EditStartingItems
     {
-        public static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext, Room room, Dictionary<string, int> startingItems, Text? startingMemo)
+        internal static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext, Room room, Dictionary<string, int> startingItems, Text? startingMemo)
         {
             var newCode = new List<String>();
 

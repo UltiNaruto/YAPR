@@ -4,9 +4,9 @@ using YAPR_LIB.Utils;
 
 namespace YAPR_LIB.Patches
 {
-    public class DisplaySeedHash
+    internal class DisplaySeedHash
     {
-        public static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext, Room room, string wordHash)
+        internal static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext, Room room, string wordHash)
         {
             var menu_headers_code = gmData.Code.ByName("gml_Script_scr_TS_Menu_Header");
             var menu_headers = Decompiler.Decompile(menu_headers_code, decompileContext);

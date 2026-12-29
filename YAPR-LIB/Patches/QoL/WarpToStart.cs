@@ -4,9 +4,9 @@ using YAPR_LIB.Utils;
 
 namespace YAPR_LIB.Patches.QoL
 {
-    public static class WarpToStart
+    internal static class WarpToStart
     {
-        public static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext)
+        internal static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext)
         {
             var scr_Draw_Pause_Screen_code = gmData.Code.ByName("gml_Script_scr_Draw_Pause_Screen");
             var scr_Draw_Pause_Screen = Decompiler.Decompile(scr_Draw_Pause_Screen_code, decompileContext);

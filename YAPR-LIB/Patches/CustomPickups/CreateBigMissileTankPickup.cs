@@ -4,9 +4,9 @@ using UndertaleModLib;
 
 namespace YAPR_LIB.Patches.CustomPickups
 {
-    public static class CreateBigMissileTankPickup
+    internal static class CreateBigMissileTankPickup
     {
-        public static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext)
+        internal static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext)
         {
             var obj_Item_Big_Missile_PreCreate_0_code = new UndertaleCode();
             obj_Item_Big_Missile_PreCreate_0_code.Name = gmData.Strings.MakeString("gml_Object_obj_Item_Big_Missile_PreCreate_0", true);

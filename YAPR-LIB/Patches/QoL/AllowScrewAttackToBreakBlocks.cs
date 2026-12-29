@@ -7,7 +7,7 @@ namespace YAPR_LIB.Patches.QoL
 {
     internal class AllowScrewAttackToBreakBlocks
     {
-        public static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext)
+        internal static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext)
         {
             var obj_Samus_Pre_Step_0 = """
                                        var xx = x;

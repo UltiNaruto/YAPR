@@ -4,9 +4,9 @@ using YAPR_LIB.Utils;
 
 namespace YAPR_LIB.Patches
 {
-    public static class AddCreditsScreen
+    internal static class AddCreditsScreen
     {
-        public static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext, Room room, List<Text>? creditsString)
+        internal static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext, Room room, List<Text>? creditsString)
         {
             if (room == Room.rm_Novus)
                 throw new NotImplementedException();

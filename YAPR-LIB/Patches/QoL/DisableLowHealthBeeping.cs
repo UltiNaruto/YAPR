@@ -4,9 +4,9 @@ using YAPR_LIB.Utils;
 
 namespace YAPR_LIB.Patches.QoL
 {
-    public static class DisableLowHealthBeeping
+    internal static class DisableLowHealthBeeping
     {
-        public static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext, bool defaultValue)
+        internal static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext, bool defaultValue)
         {
             CodeUtils.AddGlobalVariables(gmData, decompileContext, new Dictionary<string, object>()
             {

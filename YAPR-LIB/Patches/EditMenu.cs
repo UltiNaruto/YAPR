@@ -4,9 +4,9 @@ using YAPR_LIB.Utils;
 
 namespace YAPR_LIB.Patches
 {
-    public static class EditMenu
+    internal static class EditMenu
     {
-        public static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext, Room room)
+        internal static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext, Room room)
         {
             var ts_setup_menu_code = gmData.Code.ByName("gml_Script_scr_TS_Setup_Menu");
             var ts_setup_menu = Decompiler.Decompile(ts_setup_menu_code, decompileContext);

@@ -5,9 +5,9 @@ using YAPR_LIB.Utils;
 
 namespace YAPR_LIB.Patches
 {
-    public static class MoveSavesToRandovaniaFolder
+    internal static class MoveSavesToRandovaniaFolder
     {
-        public static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext, Room room, string wordHash)
+        internal static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext, Room room, string wordHash)
         {
             var code = default(UndertaleCode);
             var code_str = string.Empty;

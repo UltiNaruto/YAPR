@@ -4,9 +4,9 @@ using YAPR_LIB.Utils;
 
 namespace YAPR_LIB.Patches.CustomPickups.Replay
 {
-    public static class CustomItemsReplaySupport
+    internal static class CustomItemsReplaySupport
     {
-        public static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext, Room room)
+        internal static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext, Room room)
         {
             if (room == Room.rm_Novus)
                 throw new NotImplementedException();

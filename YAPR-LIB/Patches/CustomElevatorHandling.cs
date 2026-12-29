@@ -4,9 +4,9 @@ using YAPR_LIB.Utils;
 
 namespace YAPR_LIB.Patches
 {
-    public static class CustomElevatorHandling
+    internal static class CustomElevatorHandling
     {
-        public static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext, Dictionary<int, Elevator> Elevators)
+        internal static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext, Dictionary<int, Elevator> Elevators)
         {
             if (Elevators is null || Elevators.Count == 0)
                 return;

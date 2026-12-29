@@ -3,9 +3,9 @@ using UndertaleModLib.Decompiler;
 
 namespace YAPR_LIB.Patches.Fixes
 {
-    public static class AddTourianKeysToHUD
+    internal static class AddTourianKeysToHUD
     {
-        public static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext)
+        internal static void Apply(UndertaleData gmData, GlobalDecompileContext decompileContext)
         {
             var scr_Draw_HUD_code = gmData.Code.ByName("gml_Script_scr_Draw_HUD");
             var scr_Draw_HUD = Decompiler.Decompile(scr_Draw_HUD_code, decompileContext);
