@@ -17,6 +17,7 @@ namespace YAPR_LIB.Utils
                 throw new Exception($"Cannot create sprite {spriteName} with no image!");
             var tex = default(UndertaleTexturePageItem);
             var spr = new UndertaleSprite();
+            var maskEntry = default(UndertaleSprite.MaskEntry);
 
             foreach (var img in images)
             {
@@ -32,14 +33,12 @@ namespace YAPR_LIB.Utils
                 tex.Name = gmData.Strings.MakeString($"PageItem {gmData.TexturePageItems.Count}", true);
                 tex.BoundingWidth = (ushort)targetW;
                 tex.BoundingHeight = (ushort)targetH;
-                tex.SourceX = (ushort)srcX;
-                tex.SourceY = (ushort)srcY;
+                tex.SourceX = (ushort)(srcX + targetW / 2);
+                tex.SourceY = (ushort)(srcY + targetH / 2);
                 tex.SourceWidth = (ushort)img.Width;
                 tex.SourceHeight = (ushort)img.Height;
                 tex.TexturePage = gmData.EmbeddedTextures[0];
                 tex.ReplaceTexture(img);
-                tex.TargetX -= (ushort)(targetW / 2);
-                tex.TargetY -= (ushort)(targetH / 2);
                 tex.TargetWidth = (ushort)targetW;
                 tex.TargetHeight = (ushort)targetH;
 
@@ -56,11 +55,24 @@ namespace YAPR_LIB.Utils
             spr.Transparent = false;
             spr.Preload = false;
             spr.Smooth = false;
-            spr.BBoxMode = 0;
+            spr.BBoxMode = 2;
+            spr.MarginLeft = 0;
+            spr.MarginRight = targetH - 1;
+            spr.MarginBottom = targetH;
+            spr.MarginTop = 0;
+            spr.OriginX = (ushort)(targetW / 2);
+            spr.OriginY = (ushort)(targetH / 2);
+            spr.Width = (ushort)targetW;
+            spr.Height = (ushort)targetH;
             spr.SepMasks = UndertaleSprite.SepMaskType.AxisAlignedRect;
             spr.IsSpecialType = true;
             spr.SVersion = 1;
             spr.GMS2PlaybackSpeed = 10;
+
+            maskEntry = spr.NewMaskEntry();
+            for (var i = 0; i < maskEntry.Data.Length; i++)
+                maskEntry.Data[i] = 0xff;
+            spr.CollisionMasks.Add(maskEntry);
 
             return spr;
         }
@@ -71,6 +83,7 @@ namespace YAPR_LIB.Utils
                 throw new Exception($"Cannot get sprite {spriteName} with no source coordinates!");
             var tex = default(UndertaleTexturePageItem);
             var spr = new UndertaleSprite();
+            var maskEntry = default(UndertaleSprite.MaskEntry);
 
             foreach (var s in src)
             {
@@ -83,8 +96,6 @@ namespace YAPR_LIB.Utils
                 tex.SourceWidth = (ushort)s.Width;
                 tex.SourceHeight = (ushort)s.Height;
                 tex.TexturePage = gmData.EmbeddedTextures[0];
-                tex.TargetX -= (ushort)(targetW / 2);
-                tex.TargetY -= (ushort)(targetH / 2);
                 tex.TargetWidth = (ushort)targetW;
                 tex.TargetHeight = (ushort)targetH;
 
@@ -99,11 +110,24 @@ namespace YAPR_LIB.Utils
             spr.Transparent = false;
             spr.Preload = false;
             spr.Smooth = false;
-            spr.BBoxMode = 0;
+            spr.BBoxMode = 2;
+            spr.MarginLeft = 0;
+            spr.MarginRight = targetH - 1;
+            spr.MarginBottom = targetH;
+            spr.MarginTop = 0;
+            spr.OriginX = (ushort)(targetW / 2);
+            spr.OriginY = (ushort)(targetH / 2);
+            spr.Width = (ushort)targetW;
+            spr.Height = (ushort)targetH;
             spr.SepMasks = UndertaleSprite.SepMaskType.AxisAlignedRect;
             spr.IsSpecialType = true;
             spr.SVersion = 1;
             spr.GMS2PlaybackSpeed = 10;
+
+            maskEntry = spr.NewMaskEntry();
+            for (var i = 0; i < maskEntry.Data.Length; i++)
+                maskEntry.Data[i] = 0xff;
+            spr.CollisionMasks.Add(maskEntry);
 
             return spr;
         }
