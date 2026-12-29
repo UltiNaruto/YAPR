@@ -73,7 +73,7 @@ namespace YAPR_LIB.Utils
         public static readonly PickupType Sensor_Visor = new PickupType(22, "Sensor Visor", "obj_Item_Sensor_Visor", "spr_ITEM_Sensor_Visor", "bgm_Item_Get", false);
         public static readonly PickupType Tourian_Key = new PickupType(30, "Tourian Key", "obj_Item_Tourian_Key", "spr_ITEM_Tourian_Key", "sfx_Notify_Boss_Defeated");
 
-        public static readonly PickupType Nothing = new PickupType(20, "Nothing", "obj_Item_Nothing", "spr_ITEM_Nothing", "sfx_Notify_Item_Collect", false);
+        public static readonly PickupType Nothing = new PickupType(27, "Nothing", "obj_Item_Nothing", "spr_ITEM_Nothing", "sfx_Notify_Item_Collect", false);
 
         public static bool AllowNonNestroidItems = false;
 
