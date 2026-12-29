@@ -63,6 +63,7 @@ public class Patcher
 
         // Import custom sprites into the game
         Patches.CustomSprites.Apply(gmData);
+        Patches.Fixes.MakeAllItemsSpriteCollisionTheSame.Apply(gmData);
 
         // Globals
         Patches.CustomPickups.Globals.AddCustomItemsToGlobals.Apply(gmData, decompileContext);
