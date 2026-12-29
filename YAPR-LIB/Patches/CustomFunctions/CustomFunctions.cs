@@ -7,7 +7,6 @@ namespace YAPR_LIB.Patches.CustomFunctions
     {
         internal static void Apply(UndertaleData gmData)
         {
-            var i = 0;
             var allCustomFunctions = Assembly.GetExecutingAssembly()
                                              .GetTypes()
                                              .Where(t => String.Equals(t.Namespace, "YAPR_LIB.Patches.CustomFunctions", StringComparison.Ordinal) && t.Name.StartsWith("gml_Script_"))
